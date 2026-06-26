@@ -1,0 +1,90 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harpioz — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=h3">
+</head>
+<body>
+<div class="login-shell">
+  <div class="login-layout">
+
+    <!-- LEFT: Brand & value prop -->
+    <div>
+      <div class="login-brand">
+        <a href="#" class="harpioz-logo" style="text-decoration:none;">
+          <span class="harpioz-logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12.5V18c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+          </span>
+          <span class="harpioz-logo-text">Harp<span>ioz</span></span>
+        </a>
+      </div>
+      <h1 class="login-hero-title">Your private<br><span>live education</span><br>platform</h1>
+      <p class="login-hero-sub">Join live classes with your instructor, interact in real time, and track your learning progress — all in a secure, private environment designed for your group.</p>
+
+      <div class="feature-rows" style="margin-top:28px;">
+        <div class="feature-row">
+          <span class="feature-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></span>
+          <div>
+            <div class="feature-row-title">Live video classes</div>
+            <div class="feature-row-desc">Browser-based streaming, no downloads needed</div>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L3 21l1.9-5.6A8.5 8.5 0 1121 11.5z"/></svg></span>
+          <div>
+            <div class="feature-row-title">Real-time Q&A and chat</div>
+            <div class="feature-row-desc">Ask questions and engage during every session</div>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8z"/></svg></span>
+          <div>
+            <div class="feature-row-title">Private group access</div>
+            <div class="feature-row-desc">You only see sessions assigned to your group</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Sign-in form -->
+    <div>
+      <div class="card" style="padding:28px;">
+        {% if messages %}
+          <ul class="messages">
+            {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        <h2 style="font-size:19px; margin:0 0 5px;">Sign in to Harpioz</h2>
+        <p style="font-size:13px; color:var(--text-faint); margin:0 0 22px;">Enter the credentials your administrator provided</p>
+        <form method="post">
+          {% csrf_token %}
+          <div class="field">
+            <label for="id_username">Username</label>
+            {{ form.username }}
+          </div>
+          <div class="field">
+            <label for="id_password">Password</label>
+            {{ form.password }}
+          </div>
+          {% if form.non_field_errors %}
+            <p class="error-text" style="margin-bottom:12px;">{{ form.non_field_errors.0 }}</p>
+          {% endif %}
+          <button type="submit" class="btn btn-primary btn-block">Sign in to Harpioz</button>
+        </form>
+        <p style="text-align:center; font-size:12px; color:var(--text-faint); margin:16px 0 0;">Don't have an account? Contact your administrator.</p>
+      </div>
+      <div style="text-align:center; margin-top:14px;">
+        <span class="edu-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12.5V18c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+          For educational use only · Private platform
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

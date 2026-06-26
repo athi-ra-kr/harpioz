@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Harpioz — Live Now{% endblock %}
+{% block content %}
+<div class="app-header">
+  <div>
+    <h1>Live Now</h1>
+    <p class="subtitle">Education sessions broadcasting right now</p>
+  </div>
+</div>
+
+{% if live_sessions %}
+  {% for s in live_sessions %}
+  <div class="session-card session-card-live" style="margin-bottom:10px; flex-direction:column; align-items:stretch; gap:12px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>
+        <div class="session-card-title" style="display:flex; align-items:center; gap:8px;"><span class="live-dot"></span> {{ s.title }}</div>
+        <div class="session-card-meta">Started {{ s.scheduled_at|date:"g:i A" }} · {% for g in s.groups.all %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+      </div>
+      <span class="badge badge-live">Live</span>
+    </div>
+    {% if s.description %}<div style="font-size:13px;color:var(--text-dim);">{{ s.description|truncatechars:120 }}</div>{% endif %}
+    <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border);">
+      <span style="font-size:12.5px; color:var(--text-faint);">Your instructor is broadcasting live — join now to watch and participate</span>
+      <a href="{% url 'training:session_room' s.pk %}" class="btn btn-primary btn-sm">Join now →</a>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">
+    <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div>
+    No live sessions right now.<br>
+    <span style="font-size:13px; margin-top:6px; display:block;">Check Sessions for what's coming up next.</span>
+  </div>
+{% endif %}
+{% endblock %}
